@@ -230,7 +230,7 @@ nav {
 .hero {
     min-height: 70vh;
     min-width: 80%;
-    background-image: url('../1x/Artboard\ 3.png');
+    background-image: url('Assets/Artist\ Img/Artboard\ 3.png');
     background-repeat: no-repeat;
     background-position: center;
     display: flex;
