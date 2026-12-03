@@ -66,7 +66,7 @@ window.revealObserver = obs;
 
 // Countdown to Aug 15, 2025
 function tick() {
-  const target = new Date("2026-08-12T18:00:00").getTime();
+  const target = new Date("2027-02-12T18:00:00").getTime();
   const now = Date.now();
   const diff = target - now;
   if (diff <= 0) {
