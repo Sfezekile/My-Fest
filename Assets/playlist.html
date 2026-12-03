@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playlists | FESTIVAL ICEMAN 2026</title>
+    <link rel="icon" href="Assets/Logo/PNG/Icon.png" type="image/x-icon" />
+
+    <!-- Same styles as the home page, plus page-specific styles -->
+    <link rel="stylesheet" href="Assets/style.css" />
+    <link rel="stylesheet" href="Assets/playlists.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Righteous&family=Abril+Fatface&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;600&family=Nunito:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Cursor Custom -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="ring"></div>
+
+    <!-- NAV -->
+    <nav>
+      <a href="index.html" class="nav-logo"
+        ><img src="Assets/Logo/PNG/Logo-label.png" alt="Festival Iceman"
+      /></a>
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#lineup">Lineup</a></li>
+        <li><a href="playlists.html" class="active">Playlists</a></li>
+        <li><a href="index.html#info">Info</a></li>
+      </ul>
+      <button
+        class="nav-cta"
+        onclick="window.location.href = 'https://open.spotify.com/playlist/3OIZuU4ETQYVBRM3gao6mn?pt=961215fc23b13f7a317ef5a37ab5ecd6'"
+      >
+        Get Tickets
+      </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero pl-hero" id="home">
+      <div class="vinyl vinyl-1"></div>
+      <div class="vinyl vinyl-2"></div>
+
+      <div class="hero-reveal">
+        <div class="hero-badge">✦ Setlist Playlists ✦</div>
+        <h1 class="hero-title">Festival<span>PLAYLISTS</span></h1>
+        <p class="hero-sub">Hear the sets before you hear them live</p>
+        <div class="hero-cta">
+          <a href="#playlists" class="btn-primary">Browse Playlists</a>
+          <a href="index.html#lineup" class="btn-secondary">Back to Lineup</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER (filled by JS from the playlist data) -->
+    <div class="ticker-wrap">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <!-- PLAYLISTS -->
+    <div class="pl-section" id="playlists">
+      <div class="pl-inner">
+        <p class="section-label reveal">Official Setlists</p>
+        <h2 class="section-title reveal">Three sets.<br />One tap each.</h2>
+
+        <!-- Cards are rendered by Assets/JS/playlists.js -->
+        <div class="pl-grid" id="plGrid"></div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">FESTIVAL<br /><span>ICEMAN</span></div>
+      <p class="footer-tagline">Johannesburg · August 12–15, 2026</p>
+      <ul class="footer-links">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#playlists">Spotify Playlists</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <p class="footer-copy">
+        © 2026 FESTIVAL·ICEMAN · Made with love for the music
+      </p>
+    </footer>
+
+    <script src="Assets/JS/playlists.js"></script>
+  </body>
+</html>
