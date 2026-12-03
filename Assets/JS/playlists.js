@@ -123,7 +123,7 @@ function buildCard(p, index) {
 
   return `
     <article class="pl-card ${p.theme} reveal">
-      <div class="pl-vinyl"><img src="Logo/PNG/Icon.png"></div>
+      <div class="pl-vinyl"></div>
       <div class="pl-cover">${avatars}</div>
       <div class="pl-tag">${p.tag}</div>
       <h3 class="pl-title">${p.title}</h3>
@@ -197,6 +197,42 @@ window.addEventListener("load", () => {
     .forEach((el, i) => setTimeout(() => el.classList.add("hero-visible"), 150 + i * 120));
 });
 
+// ---------- Fine-pointer only: custom cursor + card tilt ----------
+if (window.matchMedia("(any-pointer: fine)").matches) {
+  const cursor = document.getElementById("cursor");
+  const ring = document.getElementById("ring");
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener("mousemove", (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+  });
+
+  (function animCursor() {
+    cursor.style.transform = `translate(${mx - 9}px, ${my - 9}px)`;
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 20}px, ${ry - 20}px)`;
+    requestAnimationFrame(animCursor);
+  })();
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion) {
+    document.querySelectorAll(".pl-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty("--ry", `${x * 6}deg`);
+        card.style.setProperty("--rx", `${-y * 6}deg`);
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+}
 // ---------- Custom cursor (fine pointers only) ----------
 if (window.matchMedia("(any-pointer: fine)").matches) {
   const cursor = document.getElementById("cursor");
