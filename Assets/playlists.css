@@ -85,10 +85,10 @@
     opacity: 0.45;
     animation-play-state: running;
 }
-
+/*
 @keyframes plSpin {
     to { transform: rotate(360deg); }
-}
+}*/
 
 /* Artist avatars */
 .pl-cover {
