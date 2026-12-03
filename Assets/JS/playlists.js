@@ -123,7 +123,7 @@ function buildCard(p, index) {
 
   return `
     <article class="pl-card ${p.theme} reveal">
-      <div class="pl-vinyl"></div>
+      <div class="pl-vinyl"><img src="Logo/PNG/Icon.png"></div>
       <div class="pl-cover">${avatars}</div>
       <div class="pl-tag">${p.tag}</div>
       <h3 class="pl-title">${p.title}</h3>
