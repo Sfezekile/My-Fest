@@ -470,8 +470,8 @@ nav {
     display: grid;
     width: 50%;
     height: 100%;
-    grid-template-columns: 140px 140px 140px 140px;
-    grid-template-rows: 140px 140px;
+    grid-template-columns: 100px 100px 100px 100px;
+    grid-template-rows: 150px 150px;
     gap: 15px;
     grid-template-areas: 
     "box-1 box-1 box-2 box-2"
