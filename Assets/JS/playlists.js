@@ -196,3 +196,23 @@ window.addEventListener("load", () => {
     .querySelectorAll(".hero-reveal")
     .forEach((el, i) => setTimeout(() => el.classList.add("hero-visible"), 150 + i * 120));
 });
+
+// ---------- Custom cursor (fine pointers only) ----------
+if (window.matchMedia("(any-pointer: fine)").matches) {
+  const cursor = document.getElementById("cursor");
+  const ring = document.getElementById("ring");
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener("mousemove", (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+  });
+
+  (function animCursor() {
+    cursor.style.transform = `translate(${mx - 9}px, ${my - 9}px)`;
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 20}px, ${ry - 20}px)`;
+    requestAnimationFrame(animCursor);
+  })();
+}
